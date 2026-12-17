@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://ih76jh7121qx"]
+
+[ext_resource type="Texture2D" uid="uid://damcecguurdvw" path="res://Assets/soldier1_gun.png" id="1_e8ev6"]
+[ext_resource type="Script" uid="uid://clrohawm6vcg8" path="res://Scenes/Npc/Npc.gd" id="1_wd4hq"]
+[ext_resource type="AudioStream" uid="uid://n3wj0ppt30qr" path="res://Assets/gasp1.wav" id="2_cjiwr"]
+[ext_resource type="AudioStream" uid="uid://rskpry0pc0qw" path="res://Assets/gasp2.wav" id="3_wd4hq"]
+[ext_resource type="AudioStream" uid="uid://mn654g0dxvx4" path="res://Assets/gasp3.wav" id="4_e4wum"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ic3jb"]
+radius = 25.0
+height = 50.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_e8ev6"]
+streams_count = 3
+stream_0/stream = ExtResource("2_cjiwr")
+stream_1/stream = ExtResource("3_wd4hq")
+stream_2/stream = ExtResource("4_e4wum")
+
+[sub_resource type="Animation" id="Animation_wd4hq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_cjiwr"]
+resource_name = "chasing"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.9764706, 0.16862746, 0.0627451, 1), Color(0.9764706, 0.16862746, 0.0627451, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_e4wum"]
+resource_name = "searching"
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.5019608, 0.7647059, 0, 1), Color(0.84705883, 1, 0.023529412, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wd4hq"]
+_data = {
+&"RESET": SubResource("Animation_wd4hq"),
+&"chasing": SubResource("Animation_cjiwr"),
+&"searching": SubResource("Animation_e4wum")
+}
+
+[node name="Npc" type="Area2D" unique_id=1652098249]
+script = ExtResource("1_wd4hq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2085198435]
+texture = ExtResource("1_e8ev6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=937898318]
+shape = SubResource("CapsuleShape2D_ic3jb")
+
+[node name="NavAgent" type="NavigationAgent2D" parent="." unique_id=1968452757]
+debug_enabled = true
+
+[node name="PlayerDetect" type="RayCast2D" parent="." unique_id=229562645]
+target_position = Vector2(400, 0)
+
+[node name="Gasp" type="AudioStreamPlayer2D" parent="." unique_id=1019822949]
+stream = SubResource("AudioStreamRandomizer_e8ev6")
+
+[node name="Laser" type="AudioStreamPlayer2D" parent="." unique_id=1087290367]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1569617240]
+libraries/ = SubResource("AnimationLibrary_wd4hq")
+
+[node name="Timer" type="Timer" parent="." unique_id=59655440]

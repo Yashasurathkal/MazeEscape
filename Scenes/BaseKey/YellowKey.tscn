@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ix2yv67k0qoi"]
+
+[ext_resource type="PackedScene" uid="uid://dmoaxils7t75b" path="res://Scenes/BaseKey/BaseKey.tscn" id="1_pqtwv"]
+[ext_resource type="Texture2D" uid="uid://b8jgk8n432e6f" path="res://Assets/Vector/Tiles/key_yellow.svg" id="2_20s4r"]
+
+[node name="YellowKey" unique_id=656416142 instance=ExtResource("1_pqtwv")]
+key_color = "yellow"
+
+[node name="Sprite2D" parent="." index="0" unique_id=968330344]
+texture = ExtResource("2_20s4r")

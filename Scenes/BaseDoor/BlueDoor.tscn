@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c7anw52e7jar3"]
+
+[ext_resource type="PackedScene" uid="uid://d16q7mm1co7qf" path="res://Scenes/BaseDoor/BaseDoor.tscn" id="1_tbyiv"]
+[ext_resource type="Texture2D" uid="uid://dhdo6mmaq7c58" path="res://Assets/Vector/Tiles/lock_blue.svg" id="2_xb4ny"]
+
+[node name="BlueDoor" unique_id=1288955792 instance=ExtResource("1_tbyiv")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=327508865]
+texture = ExtResource("2_xb4ny")

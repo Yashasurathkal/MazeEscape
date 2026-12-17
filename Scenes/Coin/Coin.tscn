@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bvx5l2pgde78n"]
+
+[ext_resource type="Script" uid="uid://dwh3mmexo8c88" path="res://Scenes/Coin/Coin.gd" id="1_ps24e"]
+[ext_resource type="Texture2D" uid="uid://ctnp7etk0y7tr" path="res://Assets/coin1_16x16.png" id="1_rqyrv"]
+[ext_resource type="AudioStream" uid="uid://biuq4d5sfx0bs" path="res://Assets/Sounds/sfx_coin.ogg" id="2_yb2ba"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yb2ba"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps24e"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hp05k"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrs6s"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lpw2j"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_esyb8"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frxwj"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_36yf0"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lotj2"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5u8d"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nobyu"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ekdyl"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otfrg"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(192, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ks0n1"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(208, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ug7v"]
+atlas = ExtResource("1_rqyrv")
+region = Rect2(224, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yb2ba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ps24e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hp05k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mrs6s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lpw2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_esyb8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frxwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_36yf0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lotj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t5u8d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nobyu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ekdyl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otfrg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ks0n1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ug7v")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ql73s"]
+radius = 17.0
+height = 34.0
+
+[node name="Coin" type="Area2D" unique_id=2108591471]
+script = ExtResource("1_ps24e")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1569034293]
+scale = Vector2(2.25, 2.25)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+autoplay = "default"
+frame_progress = 0.6505943
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=538152679]
+shape = SubResource("CapsuleShape2D_ql73s")
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=2113315549]
+stream = ExtResource("2_yb2ba")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="Sound" to="." method="_on_sound_finished"]

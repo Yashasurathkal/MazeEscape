@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dmoaxils7t75b"]
+
+[ext_resource type="Script" uid="uid://jtx0eig01ry7" path="res://Scenes/BaseKey/BaseKey.gd" id="1_3tit8"]
+[ext_resource type="AudioStream" uid="uid://cej3bwuqdpep6" path="res://Assets/litupsubway-key-collect-sfx-522219.mp3" id="2_7a1ka"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lfccw"]
+size = Vector2(45, 31)
+
+[node name="BaseKey" type="Area2D" unique_id=656416142]
+collision_layer = 2
+script = ExtResource("1_3tit8")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=968330344]
+scale = Vector2(0.95, 0.95)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=874462595]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_lfccw")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=177329444]
+stream = ExtResource("2_7a1ka")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="Sound" to="." method="_on_sound_finished"]

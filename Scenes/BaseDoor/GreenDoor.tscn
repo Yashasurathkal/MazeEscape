@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d0n3cp82otd6h"]
+
+[ext_resource type="PackedScene" uid="uid://d16q7mm1co7qf" path="res://Scenes/BaseDoor/BaseDoor.tscn" id="1_urxyj"]
+[ext_resource type="Texture2D" uid="uid://bbetm1b4nthqd" path="res://Assets/Vector/Tiles/lock_green.svg" id="2_v1pkr"]
+
+[node name="GreenDoor" unique_id=1288955792 instance=ExtResource("1_urxyj")]
+door_color = "green"
+
+[node name="Sprite2D" parent="." index="0" unique_id=327508865]
+texture = ExtResource("2_v1pkr")

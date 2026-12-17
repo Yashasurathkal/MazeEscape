@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dkjqhnsi3hb4"]
+
+[ext_resource type="Texture2D" uid="uid://c5pwm3oyrt1tm" path="res://Assets/Vector/Tiles/gem_blue.svg" id="1_7tt7y"]
+[ext_resource type="Script" uid="uid://bqrqgjqtgjgj2" path="res://Scenes/Gem/Gem.gd" id="1_d4ltk"]
+[ext_resource type="AudioStream" uid="uid://mrjm1lcfaaxu" path="res://Assets/Sounds/sfx_gem.ogg" id="2_d4ltk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ql73s"]
+radius = 17.029387
+
+[node name="Gem" type="Area2D" unique_id=73474144]
+script = ExtResource("1_d4ltk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2068724878]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_7tt7y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1374885820]
+shape = SubResource("CircleShape2D_ql73s")
+
+[node name="Sound" type="AudioStreamPlayer" parent="." unique_id=767477359]
+stream = ExtResource("2_d4ltk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="Sound" to="." method="_on_sound_finished"]

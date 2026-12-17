@@ -1,0 +1,10 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://b2ghb77606xnr"]
+
+[ext_resource type="FontFile" uid="uid://cgd83nxfjd202" path="res://Assets/TitanOne-Regular.ttf" id="1_anjtu"]
+
+[resource]
+font = ExtResource("1_anjtu")
+font_size = 32
+font_color = Color(2.887845e-06, 0.9694142, 0.9722006, 1)
+outline_size = 5
+outline_color = Color(1.6364455e-06, 0.2533132, 0.68168116, 1)

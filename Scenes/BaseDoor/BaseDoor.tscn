@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://d16q7mm1co7qf"]
+
+[ext_resource type="Script" uid="uid://cgpaaxo8fjxga" path="res://Scenes/BaseDoor/BaseDoor.gd" id="1_x8k5b"]
+[ext_resource type="AudioStream" uid="uid://16qhmbgmthhx" path="res://Assets/soundreality-opening-door-411632.mp3" id="2_x8k5b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nlsr7"]
+size = Vector2(63, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0x6l"]
+size = Vector2(68, 67)
+
+[node name="BaseDoor" type="StaticBody2D" unique_id=1288955792]
+collision_mask = 0
+script = ExtResource("1_x8k5b")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=327508865]
+
+[node name="Wall" type="CollisionShape2D" parent="." unique_id=1266698920]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_nlsr7")
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1065559496]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=226497340]
+position = Vector2(-1, -0.5)
+shape = SubResource("RectangleShape2D_s0x6l")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1382439745]
+stream = ExtResource("2_x8k5b")
+
+[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
+[connection signal="finished" from="Sound" to="." method="_on_sound_finished"]

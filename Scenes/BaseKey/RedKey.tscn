@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://copdc3u6oxdnd"]
+
+[ext_resource type="PackedScene" uid="uid://dmoaxils7t75b" path="res://Scenes/BaseKey/BaseKey.tscn" id="1_xtwn4"]
+[ext_resource type="Texture2D" uid="uid://c884h3ysrxnn0" path="res://Assets/Vector/Tiles/key_red.svg" id="2_o8qu7"]
+
+[node name="RedKey" unique_id=656416142 instance=ExtResource("1_xtwn4")]
+key_color = "red"
+
+[node name="Sprite2D" parent="." index="0" unique_id=968330344]
+texture = ExtResource("2_o8qu7")
